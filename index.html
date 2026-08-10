@@ -104,6 +104,10 @@
         }).then((unityInstance) => {
           document.querySelector("#unity-loading-bar").style.display = "none";
           resizeCanvas();   // 로딩 중 창 크기가 바뀌었을 수 있으므로 한 번 더 맞춘다
+
+          // "나가기"에서 게임을 내릴 때 쓴다(Plugins/WebGL/LanternExit.jslib).
+          // 탭을 닫지 못하는 브라우저에서 WASM 이 계속 도는 것을 막으려면 이 핸들이 필요하다.
+          window.unityInstance = unityInstance;
           document.querySelector("#unity-fullscreen-button").onclick = () => {
             document.makeFullscreen('unity-container');
           };
